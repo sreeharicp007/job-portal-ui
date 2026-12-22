@@ -148,7 +148,11 @@ const Footer = () => {
 
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-gray-400 mb-6 md:mb-0">
-              <Tooltip title="Privacy Policy" content={PRIVACY_POLICY_TEXT}>
+              <Tooltip
+                title="Privacy Policy"
+                content={PRIVACY_POLICY_TEXT}
+                align="start"
+              >
                 <span className="relative z-10">Privacy Policy</span>
                 <span className="absolute bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></span>
               </Tooltip>
