@@ -10,6 +10,9 @@ const COOKIE_POLICY_TEXT =
 const TERMS_OF_SERVICE_TEXT =
   "By using JobPortal you agree to provide accurate information, post only genuine job listings and applications, and treat other users with respect.";
 
+const CONTACT_US_TEXT =
+  "Having a problem or need help? Send a message to our admin team and we'll look into it.";
+
 const Footer = () => {
   return (
     <footer className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white overflow-hidden">
@@ -167,13 +170,15 @@ const Footer = () => {
                 <span className="relative z-10">Cookie Policy</span>
                 <span className="absolute bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></span>
               </Tooltip>
-              <Link
-                to="/contact"
-                className="group relative hover:text-white transition-colors duration-300"
-              >
-                <span className="relative z-10">Contact Us</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
-              </Link>
+              <Tooltip title="Contact Us" content={CONTACT_US_TEXT}>
+                <Link
+                  to="/contact"
+                  className="relative z-10 transition-colors duration-300"
+                >
+                  Contact Us
+                </Link>
+                <span className="absolute bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></span>
+              </Tooltip>
             </div>
             <div className="text-center md:text-right">
               <div className="text-gray-400 text-sm mb-2">
