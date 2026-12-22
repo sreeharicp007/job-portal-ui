@@ -1,7 +1,21 @@
 import { useId } from "react";
 
-export const Tooltip = ({ title, content, children }) => {
+// "center" centres the tooltip over its trigger; "start" aligns it to the
+// trigger's left edge so it stays on screen when the trigger sits near the left.
+const ALIGN_CLASSES = {
+  center: {
+    panel: "left-1/2 -translate-x-1/2",
+    arrow: "left-1/2 -translate-x-1/2",
+  },
+  start: {
+    panel: "left-0",
+    arrow: "left-6",
+  },
+};
+
+export const Tooltip = ({ title, content, align = "center", children }) => {
   const tooltipId = useId();
+  const alignClasses = ALIGN_CLASSES[align] ?? ALIGN_CLASSES.center;
 
   return (
     <span className="group/tooltip relative inline-block">
@@ -17,7 +31,7 @@ export const Tooltip = ({ title, content, children }) => {
       <span
         id={tooltipId}
         role="tooltip"
-        className="absolute bottom-full left-1/2 z-20 w-52 sm:w-64 -translate-x-1/2 pb-4 invisible opacity-0 group-hover/tooltip:visible group-hover/tooltip:opacity-100 group-focus-within/tooltip:visible group-focus-within/tooltip:opacity-100 transition-all duration-300"
+        className={`absolute bottom-full ${alignClasses.panel} z-20 w-52 sm:w-64 pb-4 invisible opacity-0 group-hover/tooltip:visible group-hover/tooltip:opacity-100 group-focus-within/tooltip:visible group-focus-within/tooltip:opacity-100 transition-all duration-300`}
       >
         <span className="relative block rounded-xl border border-gray-700 bg-gray-800 p-4 text-left shadow-2xl">
           <span className="mb-1 block text-sm font-bold bg-gradient-to-r from-primary-400 to-purple-400 bg-clip-text text-transparent">
@@ -28,7 +42,7 @@ export const Tooltip = ({ title, content, children }) => {
           </span>
           <span
             aria-hidden="true"
-            className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-gray-700 bg-gray-800"
+            className={`absolute -bottom-1.5 ${alignClasses.arrow} h-3 w-3 rotate-45 border-b border-r border-gray-700 bg-gray-800`}
           ></span>
         </span>
       </span>
