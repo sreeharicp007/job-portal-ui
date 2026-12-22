@@ -7,6 +7,9 @@ const PRIVACY_POLICY_TEXT =
 const COOKIE_POLICY_TEXT =
   "We use your browser's local storage to keep you signed in and remember your saved jobs and theme.";
 
+const TERMS_OF_SERVICE_TEXT =
+  "By using JobPortal you agree to provide accurate information, post only genuine job listings and applications, and treat other users with respect.";
+
 const Footer = () => {
   return (
     <footer className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white overflow-hidden">
@@ -156,10 +159,10 @@ const Footer = () => {
                 <span className="relative z-10">Privacy Policy</span>
                 <span className="absolute bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></span>
               </Tooltip>
-              <a className="group relative hover:text-white transition-colors duration-300">
+              <Tooltip title="Terms of Service" content={TERMS_OF_SERVICE_TEXT}>
                 <span className="relative z-10">Terms of Service</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
-              </a>
+                <span className="absolute bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></span>
+              </Tooltip>
               <Tooltip title="Cookie Policy" content={COOKIE_POLICY_TEXT}>
                 <span className="relative z-10">Cookie Policy</span>
                 <span className="absolute bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></span>
